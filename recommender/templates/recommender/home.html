@@ -1,0 +1,22 @@
+<!-- D:\EduMate\recommender\templates\recommender\home.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduMate Recommender</title>
+</head>
+<body>
+    <h1>Welcome to EduMate!</h1>
+    <p>Get a personalized learning path.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Get Recommendation</button>
+    </form>
+
+    {% if recommendation %}
+        <h2>Suggested Learning Path:</h2>
+        <p>{{ recommendation }}</p>
+    {% endif %}
+</body>
+</html>
